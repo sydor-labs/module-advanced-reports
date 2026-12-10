@@ -1,0 +1,12 @@
+<?php
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var string $selectHtml */
+/** @var string $initJson */
+?>
+<div data-mage-init="<?= $escaper->escapeHtmlAttr($initJson) ?>">
+    <?= /* @noEscape */ $selectHtml ?>
+    <button type="button" class="action-default" data-role="refresh-models" disabled="disabled">
+        <span><?= $escaper->escapeHtml(__('Refresh Models')) ?></span>
+    </button>
+    <p class="note" data-role="model-status" aria-live="polite"></p>
+</div>

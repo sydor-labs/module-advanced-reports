@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Sydor\AdvancedReports\Block\Adminhtml\Snapshot\GenerateButton"
+                 type="Sydor\AdvancedReports\Block\Adminhtml\AclButton">
+        <arguments>
+            <argument name="label" xsi:type="string">Generate Report</argument>
+            <argument name="route" xsi:type="string">sydor_advreports/snapshot/new</argument>
+            <argument name="aclResource" xsi:type="string">Sydor_AdvancedReports::snapshot_generate</argument>
+            <argument name="cssClass" xsi:type="string">primary</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Sydor\AdvancedReports\Block\Adminhtml\Snapshot\BackButton"
+                 type="Sydor\AdvancedReports\Block\Adminhtml\AclButton">
+        <arguments>
+            <argument name="label" xsi:type="string">Back</argument>
+            <argument name="route" xsi:type="string">sydor_advreports/snapshot/index</argument>
+            <argument name="aclResource" xsi:type="string">Sydor_AdvancedReports::snapshot_view</argument>
+            <argument name="cssClass" xsi:type="string">back</argument>
+        </arguments>
+    </virtualType>
+</config>

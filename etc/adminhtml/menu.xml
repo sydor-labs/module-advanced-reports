@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Sydor_AdvancedReports::advanced_reports" title="Advanced Reports" translate="title"
+             module="Sydor_AdvancedReports" sortOrder="90" parent="Magento_Reports::report"
+             resource="Sydor_AdvancedReports::reports"/>
+        <add id="Sydor_AdvancedReports::snapshots" title="Report Snapshots" translate="title"
+             module="Sydor_AdvancedReports" sortOrder="10" parent="Sydor_AdvancedReports::advanced_reports"
+             action="sydor_advreports/snapshot/index" resource="Sydor_AdvancedReports::snapshot_view"/>
+    </menu>
+</config>

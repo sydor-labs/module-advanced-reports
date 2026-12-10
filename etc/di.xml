@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Sydor\AdvancedReports\Api\Data\SnapshotInterface" type="Sydor\AdvancedReports\Model\Snapshot"/>
+    <preference for="Sydor\AdvancedReports\Api\Data\SnapshotSearchResultsInterface" type="Sydor\AdvancedReports\Model\SnapshotSearchResults"/>
+    <preference for="Sydor\AdvancedReports\Api\SnapshotRepositoryInterface" type="Sydor\AdvancedReports\Model\SnapshotRepository"/>
+    <preference for="Sydor\AdvancedReports\Api\InsightClientInterface" type="Sydor\AdvancedReports\Model\Insight\ConnectorInsightClient"/>
+
+    <!-- Keep legacy credentials out of app:config:dump on upgraded installations. -->
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="sydor_advreports/ai/api_key" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Grid collections must be registered globally: an adminhtml-scope "collections" argument replaces
+         the global one and unregisters every core listing. -->
+    <type name="Sydor\AdvancedReports\Model\ResourceModel\Snapshot\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">sydor_advreports_snapshot</argument>
+            <argument name="resourceModel" xsi:type="string">Sydor\AdvancedReports\Model\ResourceModel\Snapshot</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="sydor_advreports_snapshot_listing_data_source" xsi:type="string">Sydor\AdvancedReports\Model\ResourceModel\Snapshot\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Sydor\AdvancedReports\Model\ReportTypePool">
+        <arguments>
+            <argument name="reportTypes" xsi:type="array">
+                <item name="sales_overview" xsi:type="object">Sydor\AdvancedReports\Model\ReportType\SalesOverview</item>
+                <item name="sales_breakdown" xsi:type="object">Sydor\AdvancedReports\Model\ReportType\SalesBreakdown</item>
+                <item name="product_performance" xsi:type="object">Sydor\AdvancedReports\Model\ReportType\ProductPerformance</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Sydor\AdvancedReports\Model\Aggregation\AggregateRefresher">
+        <arguments>
+            <argument name="aggregates" xsi:type="array">
+                <item name="sales_daily" xsi:type="object">Sydor\AdvancedReports\Model\ResourceModel\Aggregate\SalesDaily</item>
+                <item name="product_daily" xsi:type="object">Sydor\AdvancedReports\Model\ResourceModel\Aggregate\ProductDaily</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="sydorAdvancedReportsAggregate" xsi:type="object">Sydor\AdvancedReports\Console\Command\AggregateCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Sydor\AdvancedReports\Console\Command\AggregateCommand">
+        <arguments>
+            <argument name="refresher" xsi:type="object">Sydor\AdvancedReports\Model\Aggregation\AggregateRefresher\Proxy</argument>
+        </arguments>
+    </type>
+</config>

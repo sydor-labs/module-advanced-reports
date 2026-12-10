@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/advreports/snapshots/:snapshotId" method="GET">
+        <service class="Sydor\AdvancedReports\Api\SnapshotRepositoryInterface" method="getById"/>
+        <resources>
+            <resource ref="Sydor_AdvancedReports::snapshot_view"/>
+        </resources>
+    </route>
+    <route url="/V1/advreports/snapshots" method="GET">
+        <service class="Sydor\AdvancedReports\Api\SnapshotRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="Sydor_AdvancedReports::snapshot_view"/>
+        </resources>
+    </route>
+    <route url="/V1/advreports/snapshots/:snapshotId" method="DELETE">
+        <service class="Sydor\AdvancedReports\Api\SnapshotRepositoryInterface" method="deleteById"/>
+        <resources>
+            <resource ref="Sydor_AdvancedReports::snapshot_delete"/>
+        </resources>
+    </route>
+</routes>

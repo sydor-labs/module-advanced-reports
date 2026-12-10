@@ -1,0 +1,175 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="sydor_advreports" translate="label" type="text" sortOrder="20" showInDefault="1">
+            <label>Advanced Reports</label>
+            <tab>sydor</tab>
+            <resource>Sydor_AdvancedReports::config</resource>
+            <group id="report" translate="label" type="text" sortOrder="10" showInDefault="1">
+                <label>Reports</label>
+                <field id="max_range_days" translate="label comment" type="text" sortOrder="10" showInDefault="1"
+                       canRestore="1">
+                    <label>Maximum Report Period, Days</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Protects the admin from oversized report queries.</comment>
+                </field>
+            </group>
+            <group id="aggregation" translate="label" type="text" sortOrder="20" showInDefault="1">
+                <label>Aggregation</label>
+                <field id="cron_expr" translate="label comment" type="text" sortOrder="10" showInDefault="1"
+                       canRestore="1">
+                    <label>Incremental Update Schedule</label>
+                    <comment>Cron expression. Only days with changed orders are recalculated.</comment>
+                </field>
+            </group>
+            <group id="schedule" translate="label" type="text" sortOrder="30" showInDefault="1">
+                <label>Scheduled Reports</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Generate Scheduled Reports</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="periods" translate="label" type="multiselect" sortOrder="20" showInDefault="1"
+                       canRestore="1">
+                    <label>Periods</label>
+                    <source_model>Sydor\AdvancedReports\Model\Source\ScheduledPeriodOptions</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="per_website" translate="label comment" type="select" sortOrder="30" showInDefault="1"
+                       canRestore="1">
+                    <label>Also Generate per Website</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>A report for all stores is always generated.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="cron_expr" translate="label comment" type="text" sortOrder="40" showInDefault="1"
+                       canRestore="1">
+                    <label>Schedule</label>
+                    <comment>Cron expression, in the server timezone.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="indicators" translate="label comment" type="text" sortOrder="35" showInDefault="1">
+                <label>Anomaly Indicators</label>
+                <comment>Each report is compared with the previous period of the same length. 0 disables a rule.</comment>
+                <field id="revenue_change_percent" translate="label" type="text" sortOrder="10" showInDefault="1"
+                       canRestore="1">
+                    <label>Revenue Change, %</label>
+                    <validate>required-entry validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="orders_change_percent" translate="label" type="text" sortOrder="20" showInDefault="1"
+                       canRestore="1">
+                    <label>Orders Count Change, %</label>
+                    <validate>required-entry validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="aov_change_percent" translate="label" type="text" sortOrder="30" showInDefault="1"
+                       canRestore="1">
+                    <label>Average Order Value Change, %</label>
+                    <validate>required-entry validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="rate_increase_points" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" canRestore="1">
+                    <label>Cancel and Refund Rate Growth, Percentage Points</label>
+                    <validate>required-entry validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="min_orders" translate="label comment" type="text" sortOrder="50" showInDefault="1"
+                       canRestore="1">
+                    <label>Minimum Orders</label>
+                    <comment>No indicators are raised when both periods have fewer orders, to avoid noise.</comment>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+            </group>
+            <group id="ai" translate="label comment" type="text" sortOrder="38" showInDefault="1">
+                <label>AI Insights</label>
+                <comment>AI explanations use aggregated report metrics. Configure provider API keys in Sydor &gt; AI Providers.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enable AI Insights</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="provider" translate="label" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Provider</label>
+                    <source_model>Sydor\AiConnector\Model\Source\Provider</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="model" translate="label" type="select" sortOrder="30" showInDefault="1">
+                    <label>Model</label>
+                    <frontend_model>Sydor\AdvancedReports\Block\Adminhtml\System\Config\InsightModel</frontend_model>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="timeout" translate="label" type="text" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Request Timeout, Seconds</label>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="batch_size" translate="label comment" type="text" sortOrder="50" showInDefault="1"
+                       canRestore="1">
+                    <label>Reports per Cron Run</label>
+                    <comment>Limits how many reports are explained in one run.</comment>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="cron_expr" translate="label" type="text" sortOrder="60" showInDefault="1" canRestore="1">
+                    <label>Schedule</label>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="retention" translate="label comment" type="text" sortOrder="40" showInDefault="1">
+                <label>Retention</label>
+                <comment>Days to keep data; 0 keeps it forever. Pinned reports are never removed.</comment>
+                <field id="manual_days" translate="label" type="text" sortOrder="10" showInDefault="1"
+                       canRestore="1">
+                    <label>Manually Generated Reports</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="cron_daily_days" translate="label" type="text" sortOrder="20" showInDefault="1"
+                       canRestore="1">
+                    <label>Scheduled Daily Reports</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="cron_weekly_days" translate="label" type="text" sortOrder="30" showInDefault="1"
+                       canRestore="1">
+                    <label>Scheduled Weekly Reports</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="cron_monthly_days" translate="label" type="text" sortOrder="40" showInDefault="1"
+                       canRestore="1">
+                    <label>Scheduled Monthly and Longer Reports</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="failed_days" translate="label" type="text" sortOrder="50" showInDefault="1"
+                       canRestore="1">
+                    <label>Failed Reports</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="facts_days" translate="label comment" type="text" sortOrder="60" showInDefault="1"
+                       canRestore="1">
+                    <label>Aggregated Data</label>
+                    <backend_model>Sydor\AdvancedReports\Model\Config\Backend\FactsRetention</backend_model>
+                    <validate>required-entry validate-digits</validate>
+                    <comment><![CDATA[If old orders are archived or deleted, aggregated data is the only history left.]]></comment>
+                </field>
+                <field id="cron_expr" translate="label" type="text" sortOrder="70" showInDefault="1"
+                       canRestore="1">
+                    <label>Cleanup Schedule</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

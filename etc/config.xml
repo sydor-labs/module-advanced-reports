@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <sydor_advreports>
+            <report>
+                <max_range_days>731</max_range_days>
+            </report>
+            <aggregation>
+                <cron_expr>*/5 * * * *</cron_expr>
+            </aggregation>
+            <schedule>
+                <enabled>1</enabled>
+                <periods>yesterday,last_week,last_month</periods>
+                <per_website>0</per_website>
+                <cron_expr>30 1 * * *</cron_expr>
+            </schedule>
+            <indicators>
+                <revenue_change_percent>20</revenue_change_percent>
+                <orders_change_percent>20</orders_change_percent>
+                <aov_change_percent>15</aov_change_percent>
+                <rate_increase_points>5</rate_increase_points>
+                <min_orders>10</min_orders>
+            </indicators>
+            <ai>
+                <enabled>0</enabled>
+                <provider>claude</provider>
+                <timeout>120</timeout>
+                <batch_size>10</batch_size>
+                <cron_expr>*/5 * * * *</cron_expr>
+            </ai>
+            <retention>
+                <manual_days>90</manual_days>
+                <cron_daily_days>90</cron_daily_days>
+                <cron_weekly_days>365</cron_weekly_days>
+                <cron_monthly_days>0</cron_monthly_days>
+                <failed_days>7</failed_days>
+                <facts_days>0</facts_days>
+                <cron_expr>0 3 * * *</cron_expr>
+            </retention>
+        </sydor_advreports>
+    </default>
+</config>

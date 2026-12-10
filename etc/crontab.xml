@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="sydor_advreports">
+        <job name="sydor_advreports_refresh_aggregates" instance="Sydor\AdvancedReports\Cron\RefreshAggregates"
+             method="execute">
+            <config_path>sydor_advreports/aggregation/cron_expr</config_path>
+        </job>
+        <job name="sydor_advreports_scheduled_snapshots"
+             instance="Sydor\AdvancedReports\Cron\GenerateScheduledSnapshots" method="execute">
+            <config_path>sydor_advreports/schedule/cron_expr</config_path>
+        </job>
+        <job name="sydor_advreports_insights" instance="Sydor\AdvancedReports\Cron\GenerateInsights"
+             method="execute">
+            <config_path>sydor_advreports/ai/cron_expr</config_path>
+        </job>
+        <job name="sydor_advreports_cleanup" instance="Sydor\AdvancedReports\Cron\CleanupSnapshots" method="execute">
+            <config_path>sydor_advreports/retention/cron_expr</config_path>
+        </job>
+    </group>
+</config>

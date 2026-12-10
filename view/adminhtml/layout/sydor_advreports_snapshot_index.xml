@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template" name="sydor_advreports.statistics.status"
+                   template="Sydor_AdvancedReports::statistics/status.phtml" before="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Sydor\AdvancedReports\ViewModel\StatisticsStatus</argument>
+                </arguments>
+            </block>
+            <uiComponent name="sydor_advreports_snapshot_listing"/>
+        </referenceContainer>
+    </body>
+</page>

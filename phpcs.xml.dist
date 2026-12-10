@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="Sydor_AdvancedReports">
+    <description>Magento 2 coding standard for Sydor_AdvancedReports.</description>
+    <rule ref="Magento2"/>
+    <!-- The package supports PHP 8.3+; flags syntax from newer versions used by accident. -->
+    <rule ref="PHPCompatibility"/>
+    <config name="testVersion" value="8.3-"/>
+    <arg name="extensions" value="php,phtml"/>
+    <!-- Missing-docblock warnings are informational: comments are written only where they explain why. -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+    <file>.</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+</ruleset>

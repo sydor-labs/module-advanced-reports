@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sydor_advreports_sales_daily" resource="default" engine="innodb"
+           comment="Advanced Reports: daily sales aggregate">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="date" name="period" nullable="false" comment="Order creation day in store timezone"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"/>
+        <column xsi:type="varchar" name="order_status" length="32" nullable="false" default=""/>
+        <column xsi:type="int" name="customer_group_id" nullable="false" default="0"/>
+        <column xsi:type="varchar" name="payment_method" length="128" nullable="false" default=""/>
+        <column xsi:type="varchar" name="shipping_method" length="120" nullable="false" default=""/>
+        <column xsi:type="int" name="orders_count" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="items_qty" scale="4" precision="12" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="gross_revenue" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="subtotal" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="discount" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="tax" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="shipping" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="invoiced" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="refunded" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="int" name="canceled_count" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="canceled_amount" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SYDOR_ADVREPORTS_SALES_DAILY_DIMENSIONS">
+            <column name="period"/>
+            <column name="store_id"/>
+            <column name="order_status"/>
+            <column name="customer_group_id"/>
+            <column name="payment_method"/>
+            <column name="shipping_method"/>
+        </constraint>
+    </table>
+    <table name="sydor_advreports_snapshot" resource="default" engine="innodb"
+           comment="Advanced Reports: saved report results">
+        <column xsi:type="int" name="snapshot_id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="varchar" name="report_type" length="64" nullable="false"/>
+        <column xsi:type="date" name="period_from" nullable="false" comment="Store-local first day"/>
+        <column xsi:type="date" name="period_to" nullable="false" comment="Store-local last day"/>
+        <column xsi:type="varchar" name="granularity" length="16" nullable="false" default="day"/>
+        <column xsi:type="smallint" name="website_id" unsigned="true" nullable="true"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true"/>
+        <column xsi:type="text" name="filters" nullable="false" comment="Normalized filters, JSON"/>
+        <column xsi:type="varchar" name="filter_hash" length="64" nullable="false"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false"/>
+        <column xsi:type="varchar" name="source" length="16" nullable="false"/>
+        <column xsi:type="int" name="orders_count" unsigned="true" nullable="true"/>
+        <column xsi:type="decimal" name="revenue" scale="4" precision="20" nullable="true"/>
+        <column xsi:type="decimal" name="avg_order_value" scale="4" precision="20" nullable="true"/>
+        <column xsi:type="decimal" name="refunded_amount" scale="4" precision="20" nullable="true"/>
+        <column xsi:type="int" name="canceled_count" unsigned="true" nullable="true"/>
+        <column xsi:type="mediumtext" name="report_data" nullable="true" comment="Columns, rows and totals, JSON"/>
+        <column xsi:type="text" name="comparison" nullable="true" comment="Totals against the previous period, JSON"/>
+        <column xsi:type="text" name="indicators" nullable="true" comment="Anomaly indicators, JSON"/>
+        <column xsi:type="varchar" name="alert_level" length="16" nullable="true"
+                comment="Highest indicator severity, for listing filters"/>
+        <column xsi:type="text" name="error_message" nullable="true"/>
+        <column xsi:type="varchar" name="ai_status" length="16" nullable="true"
+                comment="pending, complete or failed; NULL when AI insights were not requested"/>
+        <column xsi:type="text" name="ai_insight" nullable="true" comment="AI summary, JSON"/>
+        <column xsi:type="varchar" name="ai_payload_hash" length="64" nullable="true"
+                comment="Hash of the data sent to the AI provider, to skip unchanged requests"/>
+        <column xsi:type="text" name="ai_error" nullable="true"/>
+        <column xsi:type="timestamp" name="ai_generated_at" nullable="true"/>
+        <column xsi:type="boolean" name="is_pinned" nullable="false" default="false"
+                comment="Pinned snapshots are never removed by retention"/>
+        <column xsi:type="int" name="created_by" unsigned="true" nullable="true" comment="Admin user ID"/>
+        <column xsi:type="timestamp" name="generated_at" nullable="true"/>
+        <column xsi:type="timestamp" name="data_as_of" nullable="true"
+                comment="Aggregated data watermark when the snapshot was generated"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="snapshot_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SYDOR_ADVREPORTS_SNAPSHOT_IDENTITY">
+            <column name="report_type"/>
+            <column name="period_from"/>
+            <column name="period_to"/>
+            <column name="filter_hash"/>
+        </constraint>
+        <index referenceId="SYDOR_ADVREPORTS_SNAPSHOT_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="SYDOR_ADVREPORTS_SNAPSHOT_AI_STATUS" indexType="btree">
+            <column name="ai_status"/>
+        </index>
+        <index referenceId="SYDOR_ADVREPORTS_SNAPSHOT_SOURCE_UPDATED_AT" indexType="btree">
+            <column name="source"/>
+            <column name="updated_at"/>
+        </index>
+    </table>
+    <table name="sydor_advreports_product_daily" resource="default" engine="innodb"
+           comment="Advanced Reports: daily product sales aggregate">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="date" name="period" nullable="false" comment="Order creation day in store timezone"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"/>
+        <column xsi:type="varchar" name="order_status" length="32" nullable="false" default=""/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" default="0"
+                comment="0 for items whose product no longer exists"/>
+        <column xsi:type="varchar" name="sku" length="64" nullable="false" default=""/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" default=""/>
+        <column xsi:type="varchar" name="product_type" length="32" nullable="false" default=""/>
+        <column xsi:type="decimal" name="qty_ordered" scale="4" precision="12" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="qty_refunded" scale="4" precision="12" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="qty_canceled" scale="4" precision="12" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="revenue" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="decimal" name="refunded_amount" scale="4" precision="20" nullable="false" default="0"/>
+        <column xsi:type="int" name="orders_count" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SYDOR_ADVREPORTS_PRODUCT_DAILY_DIMENSIONS">
+            <column name="period"/>
+            <column name="store_id"/>
+            <column name="order_status"/>
+            <column name="product_id"/>
+        </constraint>
+    </table>
+</schema>

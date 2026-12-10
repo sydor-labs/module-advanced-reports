@@ -1,0 +1,97 @@
+{
+    "sydor_advreports_sales_daily": {
+        "column": {
+            "id": true,
+            "period": true,
+            "store_id": true,
+            "order_status": true,
+            "customer_group_id": true,
+            "payment_method": true,
+            "shipping_method": true,
+            "orders_count": true,
+            "items_qty": true,
+            "gross_revenue": true,
+            "subtotal": true,
+            "discount": true,
+            "tax": true,
+            "shipping": true,
+            "invoiced": true,
+            "refunded": true,
+            "canceled_count": true,
+            "canceled_amount": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UNQ_D6AF4D86C83C50591920D9105CBA96F9": true
+        }
+    },
+    "sydor_advreports_snapshot": {
+        "column": {
+            "snapshot_id": true,
+            "report_type": true,
+            "period_from": true,
+            "period_to": true,
+            "granularity": true,
+            "website_id": true,
+            "store_id": true,
+            "filters": true,
+            "filter_hash": true,
+            "status": true,
+            "source": true,
+            "orders_count": true,
+            "revenue": true,
+            "avg_order_value": true,
+            "refunded_amount": true,
+            "canceled_count": true,
+            "report_data": true,
+            "error_message": true,
+            "created_by": true,
+            "generated_at": true,
+            "created_at": true,
+            "updated_at": true,
+            "is_pinned": true,
+            "comparison": true,
+            "indicators": true,
+            "alert_level": true,
+            "data_as_of": true,
+            "ai_status": true,
+            "ai_insight": true,
+            "ai_payload_hash": true,
+            "ai_error": true,
+            "ai_generated_at": true
+        },
+        "index": {
+            "SYDOR_ADVREPORTS_SNAPSHOT_STATUS": true,
+            "SYDOR_ADVREPORTS_SNAPSHOT_SOURCE_UPDATED_AT": true,
+            "SYDOR_ADVREPORTS_SNAPSHOT_AI_STATUS": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UNQ_F2C6E9C03F5C75503FF46739A0549357": true
+        }
+    },
+    "sydor_advreports_product_daily": {
+        "column": {
+            "id": true,
+            "period": true,
+            "store_id": true,
+            "order_status": true,
+            "product_id": true,
+            "sku": true,
+            "name": true,
+            "product_type": true,
+            "qty_ordered": true,
+            "qty_refunded": true,
+            "qty_canceled": true,
+            "revenue": true,
+            "refunded_amount": true,
+            "orders_count": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SYDOR_ADVREPORTS_PRD_DAILY_PERIOD_STORE_ID_ORDER_STS_PRD_ID": true
+        }
+    }
+}

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">sydor_advreports_snapshot_listing.sydor_advreports_snapshot_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="generate" class="Sydor\AdvancedReports\Block\Adminhtml\Snapshot\GenerateButton"/>
+        </buttons>
+        <spinner>sydor_advreports_snapshot_columns</spinner>
+        <deps>
+            <dep>sydor_advreports_snapshot_listing.sydor_advreports_snapshot_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="sydor_advreports_snapshot_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">snapshot_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Sydor_AdvancedReports::snapshot_view</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="sydor_advreports_snapshot_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>snapshot_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <massaction name="listing_massaction">
+            <action name="delete">
+                <settings>
+                    <confirm>
+                        <message translate="true">Are you sure you want to delete the selected reports?</message>
+                        <title translate="true">Delete reports</title>
+                    </confirm>
+                    <url path="sydor_advreports/snapshot/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="sydor_advreports_snapshot_columns">
+        <settings>
+            <childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">sydor_advreports_snapshot_listing.sydor_advreports_snapshot_listing.sydor_advreports_snapshot_columns.actions</item>
+                    <item name="target" xsi:type="string">applyAction</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">view</item>
+                        <item name="1" xsi:type="string">${ $.$data.rowIndex }</item>
+                    </item>
+                </param>
+            </childDefaults>
+        </settings>
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>snapshot_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="snapshot_id" sortOrder="10">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="report_type" component="Magento_Ui/js/grid/columns/select" sortOrder="20">
+            <settings>
+                <options class="Sydor\AdvancedReports\Model\Source\ReportTypeOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Report</label>
+            </settings>
+        </column>
+        <column name="period_from" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="30">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <dateFormat>MMM d, y</dateFormat>
+                <timezone>false</timezone>
+                <label translate="true">From</label>
+            </settings>
+        </column>
+        <column name="period_to" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="40">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <dateFormat>MMM d, y</dateFormat>
+                <timezone>false</timezone>
+                <label translate="true">To</label>
+            </settings>
+        </column>
+        <column name="granularity" component="Magento_Ui/js/grid/columns/select" sortOrder="50">
+            <settings>
+                <options class="Sydor\AdvancedReports\Model\Source\GranularityOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Granularity</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="store_id" class="Sydor\AdvancedReports\Ui\Component\Listing\Column\Scope" sortOrder="60">
+            <settings>
+                <options class="Magento\Store\Ui\Component\Listing\Column\Store\Options"/>
+                <filter>select</filter>
+                <label translate="true">Scope</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select" sortOrder="70">
+            <settings>
+                <options class="Sydor\AdvancedReports\Model\Source\SnapshotStatusOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+        <column name="source" component="Magento_Ui/js/grid/columns/select" sortOrder="80">
+            <settings>
+                <options class="Sydor\AdvancedReports\Model\Source\SnapshotSourceOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Source</label>
+            </settings>
+        </column>
+        <column name="orders_count" sortOrder="90">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Orders</label>
+            </settings>
+        </column>
+        <column name="revenue" class="Sydor\AdvancedReports\Ui\Component\Listing\Column\Amount" sortOrder="100">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Revenue</label>
+            </settings>
+        </column>
+        <column name="avg_order_value" class="Sydor\AdvancedReports\Ui\Component\Listing\Column\Amount" sortOrder="110">
+            <settings>
+                <label translate="true">Avg Order Value</label>
+            </settings>
+        </column>
+        <column name="refunded_amount" class="Sydor\AdvancedReports\Ui\Component\Listing\Column\Amount" sortOrder="120">
+            <settings>
+                <label translate="true">Refunded</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="canceled_count" sortOrder="130">
+            <settings>
+                <label translate="true">Canceled</label>
+            </settings>
+        </column>
+        <column name="alert_level" component="Magento_Ui/js/grid/columns/select" sortOrder="132">
+            <settings>
+                <options class="Sydor\AdvancedReports\Model\Source\SeverityOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Alerts</label>
+            </settings>
+        </column>
+        <column name="ai_status" component="Magento_Ui/js/grid/columns/select" sortOrder="134">
+            <settings>
+                <options class="Sydor\AdvancedReports\Model\Source\AiStatusOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">AI Insight</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="is_pinned" component="Magento_Ui/js/grid/columns/select" sortOrder="135">
+            <settings>
+                <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Pinned</label>
+            </settings>
+        </column>
+        <column name="generated_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="140">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Generated</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="Sydor\AdvancedReports\Ui\Component\Listing\Column\SnapshotActions"
+                       sortOrder="200">
+            <settings>
+                <indexField>snapshot_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

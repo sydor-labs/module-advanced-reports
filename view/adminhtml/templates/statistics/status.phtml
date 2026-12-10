@@ -1,0 +1,65 @@
+<?php
+/**
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Sydor\AdvancedReports\ViewModel\StatisticsStatus $viewModel */
+$viewModel = $block->getData('view_model');
+$rebuildRequestedAt = $viewModel->getRebuildRequestedAt();
+?>
+<div class="sydor-advreports-statistics">
+    <?php foreach ($viewModel->getAggregatesState() as $code => $state): ?>
+        <?php if ($state['status'] === ''): ?>
+            <div class="message message-warning warning">
+                <div>
+                    <?= $escaper->escapeHtml(__(
+                        'Aggregated data "%1" has not been built yet. It will be built by cron, or run '
+                        . 'bin/magento advreports:aggregate --full.',
+                        $code
+                    )) ?>
+                </div>
+            </div>
+        <?php elseif ($viewModel->isFailed($state['status'])): ?>
+            <div class="message message-error error">
+                <div>
+                    <?= $escaper->escapeHtml(__(
+                        'The last update of aggregated data "%1" failed at %2 UTC: %3',
+                        $code,
+                        (string)$state['last_run_at'],
+                        (string)$state['error']
+                    )) ?>
+                </div>
+            </div>
+        <?php else: ?>
+            <div class="message message-info info">
+                <div>
+                    <?= $escaper->escapeHtml(__(
+                        'Aggregated data "%1" includes order changes up to %2 UTC.',
+                        $code,
+                        (string)$state['data_as_of']
+                    )) ?>
+                </div>
+            </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
+
+    <?php if ($rebuildRequestedAt !== null): ?>
+        <div class="message message-notice notice">
+            <div>
+                <?= $escaper->escapeHtml(__(
+                    'A full rebuild was requested at %1 UTC and will run with the next cron execution.',
+                    $rebuildRequestedAt
+                )) ?>
+            </div>
+        </div>
+    <?php elseif ($viewModel->canRequestRebuild()): ?>
+        <form method="post" action="<?= $escaper->escapeUrl($viewModel->getRebuildUrl()) ?>"
+              class="sydor-advreports-statistics-rebuild">
+            <?= $block->getBlockHtml('formkey') ?>
+            <button type="submit" class="action-secondary">
+                <span><?= $escaper->escapeHtml(__('Rebuild Statistics')) ?></span>
+            </button>
+        </form>
+    <?php endif; ?>
+</div>

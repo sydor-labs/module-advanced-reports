@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">sydor_advreports_snapshot_form.sydor_advreports_snapshot_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Generate Report</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="Sydor\AdvancedReports\Block\Adminhtml\Snapshot\BackButton"/>
+            <button name="save" class="Sydor\AdvancedReports\Block\Adminhtml\Snapshot\SubmitButton"/>
+        </buttons>
+        <namespace>sydor_advreports_snapshot_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>sydor_advreports_snapshot_form.sydor_advreports_snapshot_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="sydor_advreports_snapshot_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="sydor_advreports/snapshot/generate"/>
+        </settings>
+        <aclResource>Sydor_AdvancedReports::snapshot_generate</aclResource>
+        <dataProvider class="Sydor\AdvancedReports\Ui\DataProvider\SnapshotFormDataProvider"
+                      name="sydor_advreports_snapshot_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>snapshot_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="report" sortOrder="10">
+        <settings>
+            <label translate="true">Report</label>
+        </settings>
+        <field name="report_type" formElement="select" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Report</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Sydor\AdvancedReports\Model\Source\ReportTypeOptions"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="from" formElement="date" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">From</label>
+                <notice translate="true">Days are counted in each store's timezone.</notice>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="validate-date" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="to" formElement="date" sortOrder="30">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">To</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="validate-date" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="breakdown_by" formElement="select" sortOrder="35">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Break Down By</label>
+                <notice translate="true">Used by the Sales Breakdown report only.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Sydor\AdvancedReports\Model\Source\DimensionOptions"/>
+                        <caption translate="true">-- Not used --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="granularity" formElement="select" sortOrder="40">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Group Periods By</label>
+                <notice translate="true">Used by the Sales Overview report only.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Sydor\AdvancedReports\Model\Source\GranularityOptions"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="scope" sortOrder="20">
+        <settings>
+            <label translate="true">Scope and Filters</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="website_id" formElement="select" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Website</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Config\Model\Config\Source\Website"/>
+                        <caption translate="true">All Websites</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="store_id" formElement="select" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Store View</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Store\Ui\Component\Listing\Column\Store\Options"/>
+                        <caption translate="true">All Store Views</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="order_status" formElement="multiselect" sortOrder="30">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Order Status</label>
+                <notice translate="true">Leave empty to include every status.</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Sales\Ui\Component\Listing\Column\Status\Options"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="customer_group_id" formElement="multiselect" sortOrder="40">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Customer Group</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Customer\Model\Customer\Source\Group"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="payment_method" formElement="multiselect" sortOrder="50">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Payment Method</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Payment\Model\Config\Source\Allmethods"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="shipping_method" formElement="multiselect" sortOrder="60">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping Method</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Shipping\Model\Config\Source\Allmethods"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="product_type" formElement="multiselect" sortOrder="70">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Product Type</label>
+                <notice translate="true">Used by the Product Performance report only.</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Catalog\Model\Product\Type"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+    </fieldset>
+</form>
